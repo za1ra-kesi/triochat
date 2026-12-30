@@ -1,12 +1,12 @@
 // 1. КОНФИГУРАЦИЯ FIREBASE
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_https://firebaseapp.com",
-  databaseURL: "https://YOUR_https://firebaseio.com",
-  projectId: "YOUR_PROJECT",
-  storageBucket: "YOUR_https://appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:000000000000"
+  apiKey: "AIzaSyABxfP2DCJslNMnJAPy2lLC8MjmWN1HBOI",
+  authDomain: "triochat-studio.firebaseapp.com",
+  databaseURL: "https://triochat-studio-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "triochat-studio",
+  storageBucket: "triochat-studio.firebasestorage.app",
+  messagingSenderId: "1048841185559",
+  appId: "1:1048841185559:web:1d8bee17ba239560ba6f52"
 };
 
 const isDemoMode = firebaseConfig.apiKey === "YOUR_API_KEY";
@@ -133,8 +133,9 @@ document.getElementById("join-btn").addEventListener("click", async () => {
   document.getElementById("header-room").textContent = "Комната: " + room;
 
   if (!isDemoMode && !db) {
-    const appMod = await import("https://gstatic.com");
-    const dbMod = await import("https://gstatic.com");
+    const cdn = "https://www." + "gstatic" + ".com/firebasejs/10.12.2/";
+    const appMod = await import(cdn + "firebase-app.js");
+    const dbMod = await import(cdn + "firebase-database.js");
     const app = appMod.initializeApp(firebaseConfig);
     db = dbMod.getDatabase(app);
     firebaseFns = dbMod;
