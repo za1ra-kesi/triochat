@@ -3,8 +3,8 @@
 > **От одного фиолетового слова — к собственной закрытой IT-лаборатории.**  
 > Лёгкий веб-мессенджер (PWA) со сквозным шифрованием на стороне клиента и визуальной палитрой для раскраски слов прямо в строке ввода.
 
-🌐 **Живое демо:** [https://za1ra-kesi.github.io/triochat/](https://za1ra-kesi.github.io/triochat/)
-📄 **Концепция студии:** [Открыть презентацию (PDF)](./TrioChat_Studio_Pitch_v2.pdf)
+🌐 **Живое демо:** [https://za1ra-kesi.github.io/triochat/](https://za1ra-kesi.github.io/triochat/)  
+📄 **Концепция студии:** [Открыть презентацию (PDF)](https://za1ra-kesi.github.io/triochat/TrioChat_Studio_Pitch_v2.pdf)
 
 ---
 
