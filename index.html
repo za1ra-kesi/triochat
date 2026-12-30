@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Приватный чат на троих</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #a855f7;
+      --mine: #312e81;
+      --theirs: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #login-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 14px;
+    }
+
+    #login-screen h1 { font-size: 22px; text-align: center; margin-bottom: 6px; }
+    #login-screen p { font-size: 13px; color: var(--muted); text-align: center; margin-bottom: 10px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; color: var(--muted); }
+    .field input {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--accent); }
+
+    #join-btn {
+      margin-top: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #chat-screen {
+      display: none;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--panel);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .room-info { display: flex; flex-direction: column; }
+    #header-room { font-weight: 600; font-size: 16px; }
+    #connection-status { font-size: 12px; color: #4ade80; }
+
+    #leave-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--theirs);
+      align-self: flex-start;
+      word-wrap: break-word;
+      line-height: 1.45;
+      font-size: 15px;
+      border: 1px solid var(--border);
+    }
+
+    .msg.mine {
+      background: var(--mine);
+      align-self: flex-end;
+      border-color: #4338ca;
+    }
+
+    .msg-author { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .msg-time { font-size: 10px; color: var(--muted); text-align: right; margin-top: 4px; }
+
+    .composer {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .palette {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .palette span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+    .color-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .color-btn:active { transform: scale(0.9); }
+
+    .input-row { display: flex; gap: 8px; align-items: flex-end; }
+
+    /* Визуальное поле ввода с поддержкой цветных слов */
+    #msg-input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 16px;
+      min-height: 42px;
+      max-height: 120px;
+      overflow-y: auto;
+      outline: none;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    #msg-input:empty::before {
+      content: attr(data-placeholder);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    #send-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="login-screen">
+    <h1>🔒 Чат на троих</h1>
+    <p>Сообщения шифруются на телефоне. Сервер видит только случайный набор символов.</p>
+
+    <div class="field">
+      <label>Твоё имя</label>
+      <input type="text" id="username" placeholder="Например: Алекс" maxlength="20" />
+    </div>
+
+    <div class="field">
+      <label>Название комнаты (одинаковое для троих)</label>
+      <input type="text" id="room-id" placeholder="Например: secret-trio" />
+    </div>
+
+    <div class="field">
+      <label>Общий секретный пароль</label>
+      <input type="password" id="secret-key" placeholder="Пароль для шифрования" />
+    </div>
+
+    <button id="join-btn">Войти в комнату</button>
+  </div>
+
+  <div id="chat-screen">
+    <header>
+      <div class="room-info">
+        <span id="header-room">Комната</span>
+        <span id="connection-status">● Шифрование AES-256 включено</span>
+      </div>
+      <button id="leave-btn">Выйти</button>
+    </header>
+
+    <div id="messages"></div>
+
+    <div class="composer">
+      <div class="palette">
+        <span>Цвет слова:</span>
+        <button class="color-btn" style="background:#c084fc" data-color="#c084fc" title="Фиолетовый"></button>
+        <button class="color-btn" style="background:#f87171" data-color="#f87171" title="Красный"></button>
+        <button class="color-btn" style="background:#4ade80" data-color="#4ade80" title="Зеленый"></button>
+        <button class="color-btn" style="background:#38bdf8" data-color="#38bdf8" title="Голубой"></button>
+        <button class="color-btn" style="background:#facc15" data-color="#facc15" title="Желтый"></button>
+        <button class="color-btn" style="background:#f472b6" data-color="#f472b6" title="Розовый"></button>
+        <button class="color-btn" style="background:#f8fafc" data-color="#f8fafc" title="Сбросить на белый"></button>
+      </div>
+      <div class="input-row">
+        <div id="msg-input" contenteditable="true" data-placeholder="Сообщение или эмодзи..."></div>
+        <button id="send-btn">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
