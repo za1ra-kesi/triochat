@@ -4,7 +4,7 @@
 > Лёгкий веб-мессенджер (PWA) со сквозным шифрованием на стороне клиента и визуальной палитрой для раскраски слов прямо в строке ввода.
 
 🌐 **Живое демо:** [https://za1ra-kesi.github.io/triochat/](https://za1ra-kesi.github.io/triochat/)  
-📄 **Концепция студии:** [Открыть презентацию (PDF)](https://za1ra-kesi.github.io/triochat/TrioChat_Studio_Guige_v2.pdf)
+📄 **Концепция студии:** [Открыть презентацию (PDF)](https://za1ra-kesi.github.io/triochat/TrioChat_Studio_Guide_v2.pdf)
 
 ---
 
